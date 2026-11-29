@@ -30,6 +30,7 @@ jobs:
     environment:
       name: next
     runs-on: ubuntu-latest
+    environment: next
     steps:
       - name: Checkout
         uses: actions/checkout@v4
