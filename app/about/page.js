@@ -8,8 +8,8 @@ export default function About() {
       </div>
       <div>
         <p>
-          Hi, I&apos;m Tiago—a software engineer focused on turning complex problems into scalable, reliable enterprise systems. 
-          Grounded in computer programming fundamentals and years of hands-on Java development, I&apos;ve built everything 
+          Hi, I'm Tiago! I'm a software engineer focused on turning complex problems into scalable, reliable enterprise systems. 
+          Grounded in computer programming fundamentals and years of hands-on Java development, I've built everything 
           from lightweight web apps to heavy-duty enterprise architectures.
         </p>
         <p>
