@@ -1,40 +1,38 @@
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import matter from 'gray-matter';
 
-const postsDirectory = path.join(process.cwd(), '/app/content/posts');
+const postsDirectory = path.join(process.cwd(), 'app', 'content', 'posts');
+
+function normalizePost(slug, data) {
+  return {
+    ...data,
+    slug,
+    date: data.date instanceof Date ? data.date.toISOString().slice(0, 10) : data.date,
+  };
+}
 
 export async function getAllPosts() {
-  
-  const fileNames = await fs.promises.readdir(postsDirectory);
+  let entries;
+  try {
+    entries = await fs.readdir(postsDirectory, { withFileTypes: true });
+  } catch (error) {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  }
 
-  const posts = await Promise.all(fileNames.map(async (fileName) => {
-      const filePath = path.join(postsDirectory, fileName);
-      const fileContents = await fs.promises.readFile(filePath, 'utf8');
+  const files = entries.filter((entry) => entry.isFile() && entry.name.endsWith('.md'));
+  const posts = await Promise.all(files.map(async ({ name }) => {
+    const source = await fs.readFile(path.join(postsDirectory, name), 'utf8');
+    const { data } = matter(source);
+    return normalizePost(name.slice(0, -3), data);
+  }));
 
-      const { data } = matter(fileContents);
-      const slug = fileName.replace(/\.md$/, '');
-
-      return {
-        slug,
-        ...data,
-      };
-    })
-  );
-
-  const sortedPosts = posts.sort((a, b) => new Date(b.date) - new Date(a.date));
-
-  return sortedPosts;
+  return posts.sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
 export async function getPostBySlug(slug) {
-  const filePath = path.join(postsDirectory, `${slug}.md`);
-  const fileContents = await fs.promises.readFile(filePath, 'utf8');
-
-  const { data, content } = matter(fileContents);
-  return {
-    slug,
-    ...data,
-    content,
-  };
+  const source = await fs.readFile(path.join(postsDirectory, `${slug}.md`), 'utf8');
+  const { data, content } = matter(source);
+  return { ...normalizePost(slug, data), content };
 }

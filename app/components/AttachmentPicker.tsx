@@ -46,7 +46,7 @@ export default function AttachmentPicker({ files, disabled, onAdd, onRemove }: A
           onChange={handleSelection}
           disabled={disabled}
         />
-        <p className="mb-2">Drag files here or choose files to attach.</p>
+        <p className="mb-2"><i className="bi bi-paperclip me-2" aria-hidden="true" />Drop files here or choose files</p>
         <Button type="button" variant="outline-primary" size="sm" onClick={() => inputRef.current?.click()} disabled={disabled}>
           Choose files
         </Button>
@@ -59,8 +59,8 @@ export default function AttachmentPicker({ files, disabled, onAdd, onRemove }: A
               <div className="d-flex align-items-start justify-content-between gap-2">
                 <div className="text-break">
                   <strong>{entry.file.name}</strong> <small className="text-body-secondary">({formatFileSize(entry.file.size)})</small>
-                  <small className={`d-block ${entry.status === "error" ? "text-danger" : "text-body-secondary"}`}>
-                    {entry.error || (entry.status === "uploaded" ? "Uploaded" : entry.status === "uploading" ? `Uploading ${entry.progress}%` : "Ready to upload")}
+                  <small className={`d-block ${entry.status === "error" ? "text-danger" : "text-body-secondary"}`} role="status">
+                    {entry.error ? `Upload failed: ${entry.error}. Update snippet to retry.` : entry.status === "uploaded" ? "Uploaded" : entry.status === "uploading" ? `Uploading ${entry.progress}%` : "Ready to upload"}
                   </small>
                 </div>
                 {entry.status !== "uploaded" && (

@@ -9,6 +9,7 @@ const TopBar = () => {
 
   const supabase = getSupabaseClient();
   const pathname = usePathname();
+  const isHomeRoute = pathname === '/' || pathname === '/posts' || pathname.startsWith('/posts/') || pathname.startsWith('/snippets/');
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [session, setSession] = useState(null);
   const [email, setEmail] = useState('');
@@ -114,26 +115,15 @@ const TopBar = () => {
   return (
     <Navbar expand="lg" className="site-navbar">
       <Container>
-        <Navbar.Brand as={Link} href="/">Tiago Souza</Navbar.Brand>
+        <Navbar.Brand as={Link} href="/"></Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" aria-label="Toggle navigation" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="site-nav me-auto">
-            <Nav.Item>
-              <Nav.Link as={Link} href="/" eventKey="/" active={pathname === '/' || pathname.startsWith('/posts/')} aria-current={pathname === '/' || pathname.startsWith('/posts/') ? 'page' : undefined}>
+            {/* <Nav.Item>
+              <Nav.Link as={Link} href="/" eventKey="/" active={isHomeRoute} aria-current={isHomeRoute ? 'page' : undefined}>
                 Home
               </Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link as={Link} href="/snippets" eventKey="/snippets" active={pathname.startsWith('/snippets')} aria-current={pathname.startsWith('/snippets') ? 'page' : undefined}>
-                Snippets
-              </Nav.Link>
-            </Nav.Item>
-            <Nav.Item>
-              <Nav.Link as={Link} href="/about" eventKey="/about" active={pathname === '/about'} aria-current={pathname === '/about' ? 'page' : undefined}>
-                About
-              </Nav.Link>
-            </Nav.Item>
-          
+            </Nav.Item> */}
           </Nav>
           <Nav className="site-actions ms-auto align-items-lg-center gap-2">
             {!session ? (
