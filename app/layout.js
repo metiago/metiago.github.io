@@ -2,16 +2,32 @@
 import TopBar from "./components/TopBar";
 import "./styles/globals.scss";
 import Footer from './components/Footer';
+import { siteUrl } from './lib/site';
 
+const description = 'Specialized enterprise software engineering services focused on Java development, backend architecture, distributed systems, and scalable software solutions.';
 
 export const metadata = {
-  title: "Just Experiments",
-  description: "A test under controlled conditions that is made to demonstrate a known truth, examine the validity of a hypothesis, or determine the efficacy of something previously untried.",
+  metadataBase: new URL(siteUrl),
+  title: { default: 'Mefor System | Enterprise Software Engineering & Consulting', template: '%s | Mefor System' },
+  description,
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', locale: 'en_US', siteName: 'Mefor System', title: 'Mefor System | Enterprise Software Engineering & Consulting', description, url: '/' },
+  twitter: { card: 'summary', title: 'Mefor System | Enterprise Software Engineering & Consulting', description },
+  robots: { index: true, follow: true },
+  icons: { icon: '/icon.svg' },
 };
 
 export default function RootLayout({ children }) {
+  const organization = {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: 'Mefor System LLC',
+    url: siteUrl,
+    description,
+  };
+
   return (
-    <html lang="en">
+    <html lang="en-US">
       <body>
         <a href="#main-content" className="skip-link">Skip to content</a>
         <TopBar />
@@ -19,6 +35,7 @@ export default function RootLayout({ children }) {
           {children}
         </main>
         <Footer />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, '\\u003c') }} />
       </body>
     </html>
   );

@@ -9,7 +9,7 @@ const TopBar = () => {
 
   const supabase = getSupabaseClient();
   const pathname = usePathname();
-  const isHomeRoute = pathname === '/' || pathname === '/posts' || pathname.startsWith('/posts/') || pathname.startsWith('/snippets/');
+  const [expanded, setExpanded] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [session, setSession] = useState(null);
   const [email, setEmail] = useState('');
@@ -112,80 +112,48 @@ const TopBar = () => {
     await supabase.auth.signOut();
   }
 
+  const navigation = [
+    { href: '/', label: 'Home' },
+    { href: '/services', label: 'Services' },
+    { href: '/expertise', label: 'Expertise' },
+    { href: '/about', label: 'About' },
+    { href: '/contact', label: 'Contact' },
+  ];
+
   return (
-    <Navbar expand="lg" className="site-navbar">
+    <Navbar expand="lg" expanded={expanded} onToggle={setExpanded} className="site-navbar">
       <Container>
-        <Navbar.Brand as={Link} href="/"></Navbar.Brand>
-        <Navbar.Toggle aria-controls="basic-navbar-nav" aria-label="Toggle navigation" />
-        <Navbar.Collapse id="basic-navbar-nav">
-          <Nav className="site-nav me-auto">
-            {/* <Nav.Item>
-              <Nav.Link as={Link} href="/" eventKey="/" active={isHomeRoute} aria-current={isHomeRoute ? 'page' : undefined}>
-                Home
-              </Nav.Link>
-            </Nav.Item> */}
+        <Navbar.Brand as={Link} href="/" onClick={() => setExpanded(false)} className="brand-lockup" aria-label="Mefor System home"><span className="brand-mark" aria-hidden="true"><span /><span /><span /></span><span>Mefor<span className="brand-system">System</span></span></Navbar.Brand>
+        <Navbar.Toggle aria-controls="site-navigation" aria-label={expanded ? 'Close navigation' : 'Open navigation'} />
+        <Navbar.Collapse id="site-navigation">
+          <Nav className="site-nav ms-lg-auto" aria-label="Main navigation">
+            {navigation.map(({ href, label }) => {
+              const active = pathname === href;
+              return <Nav.Item key={href}><Nav.Link as={Link} href={href} active={active} aria-current={active ? 'page' : undefined} onClick={() => setExpanded(false)}>{label}</Nav.Link></Nav.Item>;
+            })}
           </Nav>
-          <Nav className="site-actions ms-auto align-items-lg-center gap-2">
-            {!session ? (
-              <Form onSubmit={handleSignIn} className="login-form d-flex gap-2 my-2 my-lg-0">
-                <Form.Control
-                  type="email"
-                  value={email}
-                  onChange={(event) => {
-                    setEmail(event.target.value);
-                    setAuthError('');
-                  }}
-                  placeholder="Email"
-                  aria-label="Email"
-                  autoComplete="email"
-                  size="sm"
-                />
-                <Form.Control
-                  type="password"
-                  value={password}
-                  onChange={(event) => {
-                    setPassword(event.target.value);
-                    setAuthError('');
-                  }}
-                  placeholder="Password"
-                  aria-label="Password"
-                  autoComplete="current-password"
-                  size="sm"
-                />
-                <Button
-                  type="submit"
-                  variant="outline-secondary"
-                  size="sm"
-                  disabled={isSigningIn || !supabase}
-                >
-                  {isSigningIn ? 'Logging in...' : 'Login'}
-                </Button>
-                {authError && (
-                  <span className="text-danger small align-self-center text-nowrap" role="alert">
-                    {authError}
-                  </span>
-                )}
-              </Form>
-            ) : (
-              <Button
-                type="button"
-                variant="outline-secondary"
-                size="sm"
-                onClick={handleSignOut}
-              >
-                Logout
-              </Button>
-            )}
-            <Nav.Item>
-              <button type="button" className="nav-link theme-toggle" onClick={toggleTheme} aria-label={isDarkMode ? 'Use light theme' : 'Use dark theme'}>
-                {isDarkMode ? (
-                  <i className="bi bi-sun"></i>
-                ) : (
-                  <i className="bi bi-moon"></i>
-                )}
-              </button>
-            </Nav.Item>
-          </Nav>
+          <div className="site-actions">
+            <Link className="button button-primary nav-cta" href="/contact" onClick={() => setExpanded(false)}>Discuss a Project <span aria-hidden="true">↗</span></Link>
+            <details className="account-menu">
+              <summary aria-label="Site tools" title="Site tools"><i className="bi bi-three-dots" aria-hidden="true" /></summary>
+              <div className="account-panel">
+                <p className="account-heading">Site tools</p>
+                <Link href="/snippets" onClick={() => setExpanded(false)}>Snippets</Link>
+                <button type="button" onClick={toggleTheme}>{isDarkMode ? 'Use light theme' : 'Use dark theme'}</button>
+                {!session ? (
+                  <Form onSubmit={handleSignIn} className="login-form">
+                    <p>Editor access</p>
+                    <Form.Label htmlFor="editor-email">Email</Form.Label>
+                    <Form.Control id="editor-email" type="email" value={email} onChange={(event) => { setEmail(event.target.value); setAuthError(''); }} autoComplete="email" size="sm" />
+                    <Form.Label htmlFor="editor-password">Password</Form.Label>
+                    <Form.Control id="editor-password" type="password" value={password} onChange={(event) => { setPassword(event.target.value); setAuthError(''); }} autoComplete="current-password" size="sm" />
+                    <Button type="submit" variant="outline-secondary" size="sm" disabled={isSigningIn || !supabase}>{isSigningIn ? 'Signing in...' : 'Sign in'}</Button>
+                    {authError && <span className="text-danger small" role="alert">{authError}</span>}
+                  </Form>
+                ) : <Button type="button" variant="outline-secondary" size="sm" onClick={handleSignOut}>Sign out</Button>}
+              </div>
+            </details>
+          </div>
         </Navbar.Collapse>
       </Container>
     </Navbar>

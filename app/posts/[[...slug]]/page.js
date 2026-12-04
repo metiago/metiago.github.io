@@ -11,10 +11,10 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  if (!slug?.length) return { title: 'Posts | Just Experiments' };
+  if (!slug?.length) return { title: 'Posts', robots: { index: false, follow: true } };
   if (slug.length !== 1) return {};
   const post = await getPostBySlug(slug[0]);
-  return { title: `${post.title} | Just Experiments`, description: post.excerpt };
+  return { title: post.title, description: post.excerpt, alternates: { canonical: `/posts/${slug[0]}` } };
 }
 
 export default async function BlogPost({ params }) {
@@ -24,7 +24,7 @@ export default async function BlogPost({ params }) {
     return (
       <div className="reading-width">
         <h1>Posts</h1>
-        <p>{hasPosts ? <>Browse articles on the <Link href="/">homepage</Link>.</> : 'No posts available yet.'}</p>
+        <p>{hasPosts ? <>Browse articles on the <Link href="/snippets">Snippets page</Link>.</> : 'No posts available yet.'}</p>
       </div>
     );
   }
