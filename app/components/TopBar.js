@@ -24,23 +24,23 @@ const TopBar = () => {
   }, []);
 
   useEffect(() => {
-
     if (!supabase) {
       return undefined;
     }
 
-    async function loadSession() {
-      const {
-        data: { session: currentSession },
-      } = await supabase.auth.getSession();
-      setSession(currentSession);
-    }
-
-    loadSession();
+    let active = true;
+    let authEventSeen = false;
+    void supabase.auth.getSession().then(({ data, error }) => {
+      if (active && !authEventSeen) setSession(error ? null : data.session);
+    }).catch(() => {
+      if (active && !authEventSeen) setSession(null);
+    });
 
     const {
       data: { subscription },
     } = supabase.auth.onAuthStateChange((_event, currentSession) => {
+      if (!active) return;
+      authEventSeen = true;
       setSession(currentSession);
       if (currentSession) {
         setEmail('');
@@ -50,6 +50,7 @@ const TopBar = () => {
     });
 
     return () => {
+      active = false;
       subscription.unsubscribe();
     };
   }, [supabase]);
@@ -138,7 +139,7 @@ const TopBar = () => {
               <summary aria-label="Site tools" title="Site tools"><i className="bi bi-three-dots" aria-hidden="true" /></summary>
               <div className="account-panel">
                 <p className="account-heading">Site tools</p>
-                <Link href="/snippets" onClick={() => setExpanded(false)}>Snippets</Link>
+                {session && <Link href="/snippets" onClick={() => setExpanded(false)}>Snippets</Link>}
                 <button type="button" onClick={toggleTheme}>{isDarkMode ? 'Use light theme' : 'Use dark theme'}</button>
                 {!session ? (
                   <Form onSubmit={handleSignIn} className="login-form">
