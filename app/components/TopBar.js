@@ -124,7 +124,7 @@ const TopBar = () => {
   return (
     <Navbar expand="lg" expanded={expanded} onToggle={setExpanded} className="site-navbar">
       <Container>
-        <Navbar.Brand as={Link} href="/" onClick={() => setExpanded(false)} className="brand-lockup" aria-label="Mefor Systems home"><span className="brand-mark" aria-hidden="true"><span /><span /><span /></span><span>Mefor<span className="brand-system">System</span></span></Navbar.Brand>
+        <Navbar.Brand as={Link} href="/" onClick={() => setExpanded(false)} className="brand-lockup" aria-label="Mefor Systems home"><span className="brand-mark" aria-hidden="true"><span /><span /><span /></span><span>Mefor<span className="brand-system">Systems</span></span></Navbar.Brand>
         <Navbar.Toggle aria-controls="site-navigation" aria-label={expanded ? 'Close navigation' : 'Open navigation'} />
         <Navbar.Collapse id="site-navigation">
           <Nav className="site-nav ms-lg-auto" aria-label="Main navigation">
