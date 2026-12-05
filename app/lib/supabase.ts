@@ -17,12 +17,7 @@ export type Database = {
       attachments: Table<Attachment, Pick<Attachment, "snippet_id" | "file_name" | "storage_path"> & Partial<Pick<Attachment, "file_size" | "mime_type">>, never>;
     };
     Views: Record<string, never>;
-    Functions: {
-      submit_contact_inquiry: {
-        Args: { p_name: string; p_email: string; p_company: string; p_subject: string; p_message: string; p_website: string };
-        Returns: undefined;
-      };
-    };
+    Functions: Record<string, never>;
     Enums: Record<string, never>;
     CompositeTypes: Record<string, never>;
   };

@@ -106,7 +106,7 @@ export default function SnippetDetails() {
 
   return (
     <article className="snippets-content snippet-details mx-auto" aria-labelledby="snippet-details-heading">
-      <Link href="/snippets#snippets" className="snippet-back-link"><i className="bi bi-arrow-left me-2" aria-hidden="true" />Back to snippets</Link>
+      <Link href="/#snippets" className="snippet-back-link"><i className="bi bi-arrow-left me-2" aria-hidden="true" />Back to snippets</Link>
       {isLoading ? <div className="snippet-list mt-4" role="status" aria-label="Loading snippet details"><div className="snippet-skeleton"><span /><span /></div><span className="visually-hidden">Loading snippet details...</span></div> : loadError ? <Alert variant="danger" role="alert" className="mt-4">{loadError} {supabase && snippetId && <Button variant="outline-danger" size="sm" className="ms-2" onClick={() => setReloadKey((key) => key + 1)}>Retry</Button>}</Alert> : snippet && <>
         <header className="snippet-details-header">
           <h1 id="snippet-details-heading">{snippet.title}</h1>
