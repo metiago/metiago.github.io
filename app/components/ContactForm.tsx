@@ -60,7 +60,7 @@ export default function ContactForm() {
     </div>
     <div className="field"><label htmlFor="contact-message">Message <span aria-hidden="true">*</span></label><textarea id="contact-message" name="message" rows={7} value={values.message} onChange={(event) => update("message", event.target.value)} required minLength={20} maxLength={5000} aria-invalid={Boolean(errors.message)} aria-describedby={errors.message ? "message-error" : undefined} placeholder="Tell us about the system, challenge, or engineering support you need." />{errors.message && <span id="message-error" className="field-error">{errors.message}</span>}</div>
     <div className="honeypot" aria-hidden="true"><label htmlFor="contact-website">Website</label><input id="contact-website" name="website" tabIndex={-1} autoComplete="off" value={values.website} onChange={(event) => update("website", event.target.value)} /></div>
-    {status === "sent" && <p className="form-notice form-success" role="status">Your inquiry was received. Thank you for contacting Mefor System.</p>}
+    {status === "sent" && <p className="form-notice form-success" role="status">Your inquiry was received. Thank you for contacting Mefor Systems.</p>}
     {status === "error" && <p className="form-notice form-error" role="alert">We could not send your message. Please try again later.</p>}
     {!supabase && <p className="form-notice form-error" role="status">The contact form is unavailable until the site’s Supabase connection is configured.</p>}
     <button className="button button-primary" type="submit" disabled={status === "sending" || !supabase}>{status === "sending" ? "Sending…" : "Send inquiry"}<span aria-hidden="true">↗</span></button>

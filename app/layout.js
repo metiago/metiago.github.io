@@ -8,11 +8,11 @@ const description = 'Specialized enterprise software engineering services focuse
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'Mefor System | Enterprise Software Engineering & Consulting', template: '%s | Mefor System' },
+  title: { default: 'Mefor Systems | Enterprise Software Engineering & Consulting', template: '%s | Mefor Systems' },
   description,
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', locale: 'en_US', siteName: 'Mefor System', title: 'Mefor System | Enterprise Software Engineering & Consulting', description, url: '/' },
-  twitter: { card: 'summary', title: 'Mefor System | Enterprise Software Engineering & Consulting', description },
+  openGraph: { type: 'website', locale: 'en_US', siteName: 'Mefor Systems', title: 'Mefor Systems | Enterprise Software Engineering & Consulting', description, url: '/' },
+  twitter: { card: 'summary', title: 'Mefor Systems | Enterprise Software Engineering & Consulting', description },
   robots: { index: true, follow: true },
   icons: { icon: '/icon.svg' },
 };
@@ -21,7 +21,7 @@ export default function RootLayout({ children }) {
   const organization = {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Mefor System LLC',
+    name: 'Mefor Systems LLC',
     url: siteUrl,
     description,
   };

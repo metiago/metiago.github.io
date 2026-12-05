@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Snippets from '../components/Snippets';
 import { getAllPosts } from '../services/posts.js';
 
-export const metadata = { title: 'Engineering Notes', description: 'Technical notes and code snippets from Mefor System.', alternates: { canonical: '/snippets' }, robots: { index: false, follow: true } };
+export const metadata = { title: 'Engineering Notes', description: 'Technical notes and code snippets from Mefor Systems.', alternates: { canonical: '/snippets' }, robots: { index: false, follow: true } };
 
 export default async function SnippetsPage() {
   const posts = (await getAllPosts()).filter(p => !p?.draft);
@@ -11,7 +11,7 @@ export default async function SnippetsPage() {
       {posts.length > 0 && (
         <div className="reading-width home-page">
           <header className="page-header">
-            <p className="eyebrow">Mefor System</p>
+            <p className="eyebrow">Mefor Systems</p>
             <h1>Engineering Notes</h1>
             <p className="page-lead">Research and prototyping documentation.</p>
           </header>

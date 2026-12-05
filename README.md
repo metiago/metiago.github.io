@@ -1,6 +1,6 @@
-# Mefor System website
+# Mefor Systems website
 
-Corporate website for Mefor System LLC, built on Next.js 15 App Router. The site retains the existing Supabase-powered snippets, authentication, and attachment features under `/snippets`.
+Corporate website for Mefor Systems LLC, built on Next.js 15 App Router. The site retains the existing Supabase-powered snippets, authentication, and attachment features under `/snippets`.
 
 ## Local development
 

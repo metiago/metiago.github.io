@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-export const metadata = { title: 'Expertise', description: 'Mefor System focuses on enterprise Java, backend architecture, distributed services, and system integration.', alternates: { canonical: '/expertise' }, openGraph: { title: 'Expertise | Mefor System', url: '/expertise' } };
+export const metadata = { title: 'Expertise', description: 'Mefor Systems focuses on enterprise Java, backend architecture, distributed services, and system integration.', alternates: { canonical: '/expertise' }, openGraph: { title: 'Expertise | Mefor Systems', url: '/expertise' } };
 
 const focus = [
   { number: '01', title: 'Enterprise backend', description: 'Java and Spring applications, API design, and backend implementation for established software environments.' },

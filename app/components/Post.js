@@ -38,7 +38,7 @@ const Post = ({ title, date, content, category, author }) => {
     return (
         <article className="reading-width post-page">
             <header className="page-header">
-                <p className="eyebrow">Mefor System</p>
+                <p className="eyebrow">Mefor Systems</p>
                 <h1>{title}</h1>
                 <div className="post-meta">
                     {date && <time dateTime={date}>{date}</time>}
