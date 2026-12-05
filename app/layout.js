@@ -4,15 +4,15 @@ import "./styles/globals.scss";
 import Footer from './components/Footer';
 import { siteUrl } from './lib/site';
 
-const description = 'Specialized enterprise software engineering services focused on Java development, backend architecture, distributed systems, and scalable software solutions.';
+const description = 'Hands-on senior Java and backend engineering for enterprise systems, integrations, and modernization. Work with Mefor Systems directly or through a consulting partner.';
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
-  title: { default: 'Mefor Systems | Enterprise Software Engineering & Consulting', template: '%s | Mefor Systems' },
+  title: { default: 'Mefor Systems | Senior Enterprise Backend Engineering', template: '%s | Mefor Systems' },
   description,
   alternates: { canonical: '/' },
-  openGraph: { type: 'website', locale: 'en_US', siteName: 'Mefor Systems', title: 'Mefor Systems | Enterprise Software Engineering & Consulting', description, url: '/' },
-  twitter: { card: 'summary', title: 'Mefor Systems | Enterprise Software Engineering & Consulting', description },
+  openGraph: { type: 'website', locale: 'en_US', siteName: 'Mefor Systems', title: 'Mefor Systems | Senior Enterprise Backend Engineering', description, url: '/' },
+  twitter: { card: 'summary', title: 'Mefor Systems | Senior Enterprise Backend Engineering', description },
   robots: { index: true, follow: true },
   icons: { icon: '/icon.svg' },
 };
