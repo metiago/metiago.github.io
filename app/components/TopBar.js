@@ -9,7 +9,8 @@ const TopBar = () => {
 
   const supabase = getSupabaseClient();
   const pathname = usePathname();
-  const isHomeRoute = pathname === '/home';
+  const isHomeRoute = pathname === '/';
+  const isPublicationRoute = pathname === '/publications';
   const isSnippetsRoute = pathname === '/snippets' || pathname.startsWith('/snippets/');
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [session, setSession] = useState(null);
@@ -121,13 +122,18 @@ const TopBar = () => {
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="site-nav me-auto">
             <Nav.Item>
-              <Nav.Link as={Link} href="/home" eventKey="/home" active={isHomeRoute} aria-current={isHomeRoute ? 'page' : undefined}>
+              <Nav.Link as={Link} href="/" eventKey="/" active={isHomeRoute} aria-current={isHomeRoute ? 'page' : undefined}>
                 Home
               </Nav.Link>
             </Nav.Item>
             <Nav.Item>
               <Nav.Link as={Link} href="/snippets" eventKey="/snippets" active={isSnippetsRoute} aria-current={isSnippetsRoute ? 'page' : undefined}>
                 Snippets
+              </Nav.Link>
+            </Nav.Item>
+            <Nav.Item>
+              <Nav.Link as={Link} href="/publications" eventKey="/publications" active={isPublicationRoute} aria-current={isPublicationRoute ? 'page' : undefined}>
+                Publications
               </Nav.Link>
             </Nav.Item>
           </Nav>

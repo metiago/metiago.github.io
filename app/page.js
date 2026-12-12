@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Snippets from './components/Snippets';
 import PageHeader from './components/PageHeader';
 import { getAllPosts } from './services/posts.js';
 
@@ -21,7 +20,6 @@ export default async function Home() {
           </section>
         </div>
       )}
-      <Snippets isPrimary={posts.length === 0} />
     </>
   );
 }

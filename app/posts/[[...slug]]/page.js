@@ -14,6 +14,7 @@ export async function generateMetadata({ params }) {
   if (!slug?.length) return { title: 'Posts | Just Experiments' };
   if (slug.length !== 1) return {};
   const post = await getPostBySlug(slug[0]);
+  if (post.draft) return {};
   return { title: `${post.title} | Just Experiments`, description: post.excerpt };
 }
 
@@ -31,6 +32,7 @@ export default async function BlogPost({ params }) {
   if (slug.length !== 1) notFound();
 
   const post = await getPostBySlug(slug[0]);
+  if (post.draft) notFound();
   const content = await markdownToHtml(post.content);
   return <Post title={post.title} date={post.date} content={content} category={post.category} author={post.author} />;
 }

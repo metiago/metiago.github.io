@@ -4,6 +4,7 @@ date: "2026-12-12"
 excerpt: "In this post, I will guide you through the steps to build your first AI web app using an open-source LLM, deploying it with Docker, and executing simple requests with LangChain4j."
 category: "engineering"
 author: "Tiago"
+draft: false
 ---
 
 Even though the cost per individual token is dropping, enterprise AI bills are surging because companies are shifting from flat-rate subscriptions to high-volume, token-based autonomous workflows.
