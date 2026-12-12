@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import matter from 'gray-matter';
 
-const postsDirectory = path.join(process.cwd(), 'app', 'content', 'posts');
+const postsDirectory = path.join(process.cwd(), 'content', 'posts');
 
 function normalizePost(slug, data) {
   return {

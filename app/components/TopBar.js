@@ -9,7 +9,8 @@ const TopBar = () => {
 
   const supabase = getSupabaseClient();
   const pathname = usePathname();
-  const isHomeRoute = pathname === '/' || pathname === '/posts' || pathname.startsWith('/posts/') || pathname.startsWith('/snippets/');
+  const isHomeRoute = pathname === '/home';
+  const isSnippetsRoute = pathname === '/snippets' || pathname.startsWith('/snippets/');
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [session, setSession] = useState(null);
   const [email, setEmail] = useState('');
@@ -119,11 +120,16 @@ const TopBar = () => {
         <Navbar.Toggle aria-controls="basic-navbar-nav" aria-label="Toggle navigation" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav className="site-nav me-auto">
-            {/* <Nav.Item>
-              <Nav.Link as={Link} href="/" eventKey="/" active={isHomeRoute} aria-current={isHomeRoute ? 'page' : undefined}>
+            <Nav.Item>
+              <Nav.Link as={Link} href="/home" eventKey="/home" active={isHomeRoute} aria-current={isHomeRoute ? 'page' : undefined}>
                 Home
               </Nav.Link>
-            </Nav.Item> */}
+            </Nav.Item>
+            <Nav.Item>
+              <Nav.Link as={Link} href="/snippets" eventKey="/snippets" active={isSnippetsRoute} aria-current={isSnippetsRoute ? 'page' : undefined}>
+                Snippets
+              </Nav.Link>
+            </Nav.Item>
           </Nav>
           <Nav className="site-actions ms-auto align-items-lg-center gap-2">
             {!session ? (

@@ -175,7 +175,7 @@ pre code { padding: 0; background: transparent; color: inherit; }
 pre code.hljs { background: transparent; padding: 0; }
 .content pre { margin: 1.5rem 0; }
 
-.snippets-content { max-width: 900px; --snippet-control-border: #8c959f; }
+.snippets-content { max-width: 740px; --snippet-control-border: #8c959f; }
 body[data-bs-theme="dark"] .snippets-content, body[data-bs-theme="dark"] .snippet-editor-modal, body[data-bs-theme="dark"] .snippet-delete-modal { --snippet-control-border: #6e7681; }
 .snippets-content .btn-outline-secondary, .snippet-editor-modal .btn-outline-secondary, .snippet-delete-modal .btn-outline-secondary { color: var(--site-text); border-color: var(--snippet-control-border); }
 .snippets-content .btn-outline-secondary:hover, .snippet-editor-modal .btn-outline-secondary:hover, .snippet-delete-modal .btn-outline-secondary:hover { color: var(--site-surface); }
@@ -184,6 +184,8 @@ body[data-bs-theme="dark"] .snippets-content, body[data-bs-theme="dark"] .snippe
 .snippet-section-header { display: flex; align-items: start; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
 .snippet-section-header h1, .snippet-section-header h2 { margin: 0 0 .3rem; }
 .snippet-section-header p { margin: 0; color: var(--site-muted); font-size: .94rem; }
+.snippet-section-header .eyebrow { margin-bottom: .65rem; font-size: .78rem; }
+.snippet-section-header .page-lead { font-size: 1.125rem; }
 .snippet-section-header > .btn { flex: none; margin-top: .1rem; }
 .snippet-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; padding-bottom: .9rem; border-bottom: 1px solid var(--site-border); }
 .snippet-search { position: relative; flex: 1 1 250px; min-width: 0; }

@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { Session } from "@supabase/supabase-js";
 import { Alert, Button, Dropdown, Form, Modal, Spinner, Toast, ToastContainer } from "react-bootstrap";
 import AttachmentPicker from "./AttachmentPicker";
+import PageHeader from "./PageHeader";
 import SnippetCode, { copySnippet } from "./SnippetCode";
 import { getSupabaseClient } from "../lib/supabase";
 import { ATTACHMENT_BUCKET, uploadAttachment, validateAttachment } from "../services/attachments";
@@ -286,16 +287,25 @@ export default function Snippets({ isPrimary = false }: { isPrimary?: boolean })
   }
 
   return (
-    <section id="snippets" className="snippets-content home-snippets mx-auto" aria-labelledby="snippets-heading">
-      <header className="snippet-section-header">
-        <div>
-          <Heading id="snippets-heading">Snippets</Heading>
-          <p>Small pieces of code, kept close at hand.</p>
-        </div>
-        {session && <Button type="button" onClick={() => openEditor()} disabled={isSaving || deletingId !== null}>
-          <i className="bi bi-plus-lg me-2" aria-hidden="true" />New snippet
-        </Button>}
-      </header>
+    <section id="snippets" className={`snippets-content home-snippets mx-auto${isPrimary ? " reading-width" : ""}`} aria-labelledby="snippets-heading">
+      {isPrimary ? <PageHeader
+          className="snippet-section-header"
+          eyebrow="Just Experiments"
+          title="Snippets"
+          lead="Small pieces of code, kept close at hand."
+          headingId="snippets-heading"
+          actions={session && <Button type="button" onClick={() => openEditor()} disabled={isSaving || deletingId !== null}>
+            <i className="bi bi-plus-lg me-2" aria-hidden="true" />New snippet
+          </Button>}
+        /> : <header className="snippet-section-header">
+          <div>
+            <Heading id="snippets-heading">Snippets</Heading>
+            <p>Small pieces of code, kept close at hand.</p>
+          </div>
+          {session && <Button type="button" onClick={() => openEditor()} disabled={isSaving || deletingId !== null}>
+            <i className="bi bi-plus-lg me-2" aria-hidden="true" />New snippet
+          </Button>}
+        </header>}
 
       <ToastContainer position="top-end" className="position-fixed p-3 snippet-toast">
         <Toast show={Boolean(toast)} onClose={() => setToast("")} delay={4500} autohide>

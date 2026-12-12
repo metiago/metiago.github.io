@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import Snippets from './components/Snippets';
+import PageHeader from './components/PageHeader';
 import { getAllPosts } from './services/posts.js';
 
 export default async function Home() {
@@ -8,11 +9,7 @@ export default async function Home() {
     <>
       {posts.length > 0 && (
         <div className="reading-width home-page">
-          <header className="page-header">
-            <p className="eyebrow">Just Experiments</p>
-            <h1>References</h1>
-            <p className="page-lead">Research and prototyping documentation.</p>
-          </header>
+          <PageHeader eyebrow="Just Experiments" title="References" lead="Research and prototyping documentation." />
           <section className="article-list" aria-label="Articles">
             {posts.map((post) => (
               <article key={post.slug} className="article-list-item">
