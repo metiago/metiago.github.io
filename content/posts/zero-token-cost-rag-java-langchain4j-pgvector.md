@@ -1,6 +1,6 @@
 ---
 title: "Zero-Token-Cost RAG: Building a Private Knowledge Base with Java, LangChain4j, and pgvector"
-date: "2026-11-04"
+date: "2026-10-04"
 excerpt: "Learn how to add private, in-house Retrieval-Augmented Generation (RAG) to your local Java AI service using ONNX embeddings, PostgreSQL with pgvector, and Docker—with zero external API calls."
 category: "engineering"
 author: "Tiago"
