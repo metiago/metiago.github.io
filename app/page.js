@@ -8,7 +8,7 @@ export default async function Home() {
     <>
       {posts.length > 0 && (
         <div className="reading-width home-page">
-          <PageHeader eyebrow="Just Experiments" title="References" lead="Research and prototyping documentation." />
+          <PageHeader eyebrow="Just Experiments" title="Lab Notes" lead="Research and prototyping documentation." />
           <section className="article-list" aria-label="Articles">
             {posts.map((post) => (
               <article key={post.slug} className="article-list-item">
