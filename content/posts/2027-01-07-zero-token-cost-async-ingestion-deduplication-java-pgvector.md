@@ -1,6 +1,6 @@
 ---
 title: "Zero-Token-Cost Ingestion: Asynchronous RAG Indexing and SHA-256 Deduplication with Java, Virtual Threads, and pgvector"
-date: "2027-01-16"
+date: "2027-01-07"
 excerpt: "Eliminate duplicate vectors and startup bottlenecks in your local Java RAG pipeline by moving document ingestion to an asynchronous POST /ingest endpoint backed by Virtual Threads and SHA-256 content hashing."
 category: "engineering"
 author: "Tiago"

@@ -1,6 +1,6 @@
 ---
 title: "Zero-Token-Cost Streaming: Cutting Perceived AI Latency with Java Virtual Threads, SSE, and LangChain4j"
-date: "2026-12-15"
+date: "2026-11-08"
 excerpt: "Learn how to eliminate CPU inference wait times in your local Java RAG service by streaming tokens in real time using Server-Sent Events (SSE), Java Virtual Threads, and LangChain4j's StreamingChatModel."
 category: "engineering"
 author: "Tiago"

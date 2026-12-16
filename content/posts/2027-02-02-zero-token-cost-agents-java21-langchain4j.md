@@ -1,6 +1,6 @@
 ---
 title: "Zero-Token-Cost Agents: Real-Time JVM & Docker Diagnostics with Java, LangChain4j @Tool, and Local LLMs"
-date: "2027-02-07"
+date: "2027-02-02"
 excerpt: "Transform your passive local Java RAG service into an autonomous diagnostic agent using LangChain4j's @Tool annotation, Java ManagementFactory metrics, and real-time container health checks."
 category: "engineering"
 author: "Tiago"

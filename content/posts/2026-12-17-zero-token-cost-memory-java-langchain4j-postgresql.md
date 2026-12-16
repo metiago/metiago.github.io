@@ -1,6 +1,6 @@
 ---
 title: "Zero-Token-Cost Memory: Adding Persistent Multi-Session Chat to Local Java with PostgreSQL and LangChain4j"
-date: "2027-01-06"
+date: "2026-12-17"
 excerpt: "Learn how to evolve your stateless local Java AI service into a multi-session conversational assistant using LangChain4j's ChatMemoryStore, MessageWindowChatMemory, and PostgreSQL JSONB persistence."
 category: "engineering"
 author: "Tiago"
