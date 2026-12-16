@@ -12,7 +12,7 @@ async function getFoojayPosts(): Promise<FeedItem[]> {
   const parser = new Parser();
 
   const response = await fetch('https://foojay.io/today/author/tiago-souza/index.xml', {
-    next: { revalidate: 3600 },
+     cache: 'no-store',
   });
 
   const xml = await response.text();
