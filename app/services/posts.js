@@ -21,6 +21,8 @@ export async function getAllPosts() {
     throw error;
   }
 
+  const today = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Sao_Paulo' });
+
   const files = entries.filter((entry) => entry.isFile() && entry.name.endsWith('.md'));
   const posts = await Promise.all(files.map(async ({ name }) => {
     const source = await fs.readFile(path.join(postsDirectory, name), 'utf8');
@@ -28,7 +30,9 @@ export async function getAllPosts() {
     return normalizePost(name.slice(0, -3), data);
   }));
 
-  return posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+  return posts
+    .filter((post) => post.date <= today)
+    .sort((a, b) => new Date(b.date) - new Date(a.date));
 }
 
 export async function getPostBySlug(slug) {

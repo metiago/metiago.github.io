@@ -1,6 +1,6 @@
 ---
 title: "Zero-Token-Cost AI: Connecting Java to GGUF Models with Docker"
-date: "2026-10-04"
+date: "2026-09-14"
 excerpt: "In this post, I will guide you through the steps to build your first AI web app using an open-source LLM, deploying it with Docker, and executing simple requests with LangChain4j."
 category: "engineering"
 author: "Tiago"
