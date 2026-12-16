@@ -7,7 +7,7 @@ author: "Tiago"
 draft: false
 ---
 
-In the previous three posts, we built a 100% private, zero-token-cost AI stack combining Java 21, Virtual Threads, LangChain4j, local ONNX embeddings, PostgreSQL with `pgvector`, Server-Sent Events (SSE), and a local `Phi-3-mini` GGUF model running on CPU inside Docker via `llama.cpp`.
+In the previous three posts, we built a 100% private, zero-token-cost AI stack combining Java, Virtual Threads, LangChain4j, local ONNX embeddings, PostgreSQL with `pgvector`, Server-Sent Events (SSE), and a local `Phi-3-mini` GGUF model running on CPU inside Docker via `llama.cpp`.
 
 While our service can answer private questions and stream tokens in real time, it still suffers from a major limitation: **it is completely stateless**. Every request to `POST /ask` is treated as an isolated interaction. If a user asks *"What does error code JVM-9942 mean?"* and immediately follows up with *"How do I fix it?"*, the model has no memory of the previous turn.
 
@@ -282,9 +282,9 @@ Now send two sequential requests sharing the same `sessionId` (`"dev-tiago-01"`)
 ```bash
 $ curl -X POST http://localhost:9090/ask \
   -H "Content-Type: application/json" \
-  -d '{"sessionId": "dev-tiago-01", "message": "I am debugging a Java 21 app running with G1GC and 4GB heap."}'
+  -d '{"sessionId": "dev-tiago-01", "message": "I am debugging a Java app running with G1GC and 4GB heap."}'
 
-Sure, I'd be happy to help you debug your Java 21 application running with G1GC and a 4GB heap. Here are some steps to follow:
+Sure, I'd be happy to help you debug your Java application running with G1GC and a 4GB heap. Here are some steps to follow:
 
 1. Check the G1GC logs: The G1GC logs in the `gc.log` file can provide valuable information about garbage collection issues, such as long pause times.
 2. Examine heap usage: Analyze memory usage patterns and identify possible memory leaks. You can use tools like VisualVM, YourKit, or JProfiler to monitor the application's heap usage.
@@ -295,7 +295,7 @@ $ curl -X POST http://localhost:9090/ask \
   -H "Content-Type: application/json" \
   -d '{"sessionId": "dev-tiago-01", "message": "Which garbage collector and heap size did I just mention?"}'
 
-You mentioned a Java 21 application running with G1GC (Garbage-First Garbage Collector) and using a 4GB heap size.
+You mentioned a Java application running with G1GC (Garbage-First Garbage Collector) and using a 4GB heap size.
 ```
 
 Even if you restart the Java process completely (`Ctrl+C` followed by `mvn exec:java`), sending another request with `"sessionId": "dev-tiago-01"` will immediately reload the conversation state from PostgreSQL.
@@ -307,15 +307,15 @@ Just like we inspected our vector embeddings in the previous post, you can open 
 For row `dev-tiago-01`, the `messages_json` column stores a clean JSON array managed by `ChatMessageSerializer`:
 
 * `SYSTEM`: Your `@SystemMessage` instructions (always preserved at the start of the window by `MessageWindowChatMemory`).
-* `USER`: `"I am debugging a Java 21 app running with G1GC and 4GB heap."`
+* `USER`: `"I am debugging a Java app running with G1GC and 4GB heap."`
 * `AI`: The model's troubleshooting checklist.
 * `USER`: `"Which garbage collector and heap size did I just mention?"`
-* `AI`: `"You mentioned a Java 21 application running with G1GC (Garbage-First Garbage Collector) and using a 4GB heap size."`
+* `AI`: `"You mentioned a Java application running with G1GC (Garbage-First Garbage Collector) and using a 4GB heap size."`
 
 ## Production Considerations for Local Chat Memory
 
 * **Sizing `maxMessages` for CPU Latency:** Every message kept in `MessageWindowChatMemory` is re-sent to `llama.cpp` on the next turn. Keeping `maxMessages` between `6` and `10` (3 to 5 user/assistant turns) prevents prompt evaluation times from creeping up on CPU while leaving plenty of token budget for RAG context and model responses.
-* **Connection Pooling:** The example above opens a direct JDBC connection via `DriverManager` for clarity. In high-concurrency production deployments with Java 21 Virtual Threads, wrap your `DataSource` with **HikariCP** so database connections are reused efficiently without pinning carrier threads.
+* **Connection Pooling:** The example above opens a direct JDBC connection via `DriverManager` for clarity. In high-concurrency production deployments with Java Virtual Threads, wrap your `DataSource` with **HikariCP** so database connections are reused efficiently without pinning carrier threads.
 * **Session Expiration (TTL):** Since `chat_memory` includes an `updated_at` timestamp, you can schedule a lightweight periodic cleanup query (e.g., deleting sessions older than 24 hours) to prevent unbounded table growth.
 
 ## Final Thoughts

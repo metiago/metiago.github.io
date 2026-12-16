@@ -1,13 +1,13 @@
 ---
-title: "Zero-Token-Cost Streaming: Cutting Perceived AI Latency with Java 21 Virtual Threads, SSE, and LangChain4j"
+title: "Zero-Token-Cost Streaming: Cutting Perceived AI Latency with Java Virtual Threads, SSE, and LangChain4j"
 date: "2026-12-15"
-excerpt: "Learn how to eliminate CPU inference wait times in your local Java RAG service by streaming tokens in real time using Server-Sent Events (SSE), Java 21 Virtual Threads, and LangChain4j's StreamingChatModel."
+excerpt: "Learn how to eliminate CPU inference wait times in your local Java RAG service by streaming tokens in real time using Server-Sent Events (SSE), Java Virtual Threads, and LangChain4j's StreamingChatModel."
 category: "engineering"
 author: "Tiago"
 draft: false
 ---
 
-In the previous two posts, we built a 100% private, zero-token-cost AI stack combining Java 21, Virtual Threads, LangChain4j, in-JVM ONNX embeddings, PostgreSQL with `pgvector`, and a local `Phi-3-mini` GGUF model running on CPU inside Docker via `llama.cpp`.
+In the previous two posts, we built a 100% private, zero-token-cost AI stack combining Java, Virtual Threads, LangChain4j, in-JVM ONNX embeddings, PostgreSQL with `pgvector`, and a local `Phi-3-mini` GGUF model running on CPU inside Docker via `llama.cpp`.
 
 While keeping inference on your own CPU preserves data privacy and eliminates per-token cloud bills, it introduces a noticeable user experience bottleneck: **synchronous latency**. Generating 300 to 500 tokens on a standard CPU can take anywhere from 5 to 15 seconds. Behind a traditional blocking `POST /ask` endpoint, the client stares at an empty spinner in complete silence until the final token finishes generating.
 
@@ -19,7 +19,7 @@ Upgrading from synchronous responses to real-time token streaming requires zero 
 
 * **`OpenAiStreamingChatModel` & `TokenStream`:** Instead of blocking until the entire completion arrives from `llama.cpp`, LangChain4j opens a streaming HTTP connection to `http://localhost:8000/v1` and emits each token via reactive callbacks (`onPartialResponse`, `onCompleteResponse`, `onError`).
 * **HTTP Chunked Transfer Encoding + SSE (`text/event-stream`):** Java's built-in `com.sun.net.httpserver.HttpServer` natively supports streaming responses when we pass `0` as the response length in `sendResponseHeaders(200, 0)`. Each token is flushed immediately over the socket using the standard `data: <token>\n\n` SSE wire format.
-* **Cheap Parking with Virtual Threads:** Because `TokenStream.start()` executes asynchronously on LangChain4j's HTTP client threads, we use a `CompletableFuture<Void>` to keep the `HttpExchange` open until streaming finishes. Since every incoming request runs on a **Java 21 Virtual Thread**, calling `streamDone.join()` parks the virtual thread with virtually zero memory overhead without pinning or blocking underlying OS carrier threads.
+* **Cheap Parking with Virtual Threads:** Because `TokenStream.start()` executes asynchronously on LangChain4j's HTTP client threads, we use a `CompletableFuture<Void>` to keep the `HttpExchange` open until streaming finishes. Since every incoming request runs on a **Java Virtual Thread**, calling `streamDone.join()` parks the virtual thread with virtually zero memory overhead without pinning or blocking underlying OS carrier threads.
 
 ```mermaid
 sequenceDiagram
@@ -50,7 +50,7 @@ sequenceDiagram
     LC4J-->>-JavaApp: onCompleteResponse()
     JavaApp-->>-Client: Flush "data: [DONE]\n\n" & close stream
 ```
-*Figure 1: End-to-end streaming RAG pipeline using Java 21 Virtual Threads, SSE, pgvector, and llama.cpp.*
+*Figure 1: End-to-end streaming RAG pipeline using Java Virtual Threads, SSE, pgvector, and llama.cpp.*
 
 ## Updating JvmDiagnosticsApp.java for SSE
 
@@ -348,4 +348,4 @@ When deploying SSE endpoints behind reverse proxies or load balancers, keep thre
 
 ## Final Thoughts
 
-By combining Java 21 Virtual Threads, `HttpServer` chunked encoding, and LangChain4j's `StreamingChatModel`, we turned a sluggish synchronous CPU inference call into an instant, responsive streaming experience—still with zero external API calls, zero GPU hardware, and zero token costs.
+By combining Java Virtual Threads, `HttpServer` chunked encoding, and LangChain4j's `StreamingChatModel`, we turned a sluggish synchronous CPU inference call into an instant, responsive streaming experience—still with zero external API calls, zero GPU hardware, and zero token costs.

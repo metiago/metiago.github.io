@@ -129,7 +129,7 @@ docker compose up -d
 
 ### 3. Configuring the Maven Project (`pom.xml`)
 
-Our Java service targets **Java 21** (required for Virtual Threads) and relies on two core LangChain4j modules: `langchain4j` and `langchain4j-open-ai`. 
+Our Java service targets **Java** (required for Virtual Threads) and relies on two core LangChain4j modules: `langchain4j` and `langchain4j-open-ai`. 
 
 > **Pro tip for fat JARs:** Notice the `ServicesResourceTransformer` inside `maven-shade-plugin`. LangChain4j and Jackson rely heavily on Java SPI (`META-INF/services`) files—without merging them during packaging, your shaded JAR will fail at runtime when trying to instantiate the HTTP client or JSON parsers.
 

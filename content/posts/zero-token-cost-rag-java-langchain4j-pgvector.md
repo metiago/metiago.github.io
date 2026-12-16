@@ -7,7 +7,7 @@ author: "Tiago"
 draft: false
 ---
 
-In the previous post, we built a zero-token-cost web service connecting Java 21, Virtual Threads, and LangChain4j to a local `Phi-3-mini` GGUF model running inside Docker via `llama.cpp`.
+In the previous post, we built a zero-token-cost web service connecting Java, Virtual Threads, and LangChain4j to a local `Phi-3-mini` GGUF model running inside Docker via `llama.cpp`.
 
 While that setup gives you complete privacy and predictable CPU compute costs, small open-source models have a major limitation: **they only know what they were trained on**. If you ask your local assistant about internal error codes, proprietary runbooks, or company policies, it will either guess or politely admit it lacks context.
 
@@ -146,7 +146,7 @@ Description: Internal error code JVM-9942 indicates a critical failure in the Hi
 Resolution: Restart the connection pool worker threads and verify if active database sessions exceed the 200-connection threshold.
 
 Error Code JVM-8810: Virtual Thread Pinning Detected
-Description: Error JVM-8810 occurs when a Java 21 Virtual Thread gets pinned to its carrier platform thread inside a synchronized block during I/O operations.
+Description: Error JVM-8810 occurs when a Java Virtual Thread gets pinned to its carrier platform thread inside a synchronized block during I/O operations.
 Resolution: Replace synchronized blocks with java.util.concurrent.locks.ReentrantLock to restore non-blocking concurrency.
 
 Error Code JVM-7731: G1GC Humongous Allocation Spike
