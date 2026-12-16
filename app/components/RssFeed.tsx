@@ -11,9 +11,7 @@ type FeedItem = {
 async function getFoojayPosts(): Promise<FeedItem[]> {
   const parser = new Parser();
 
-  const response = await fetch('https://foojay.io/today/author/tiago-souza/index.xml', {
-     cache: 'no-store',
-  });
+  const response = await fetch('https://foojay.io/today/author/tiago-souza/index.xml');
 
   const xml = await response.text();
   const feed = await parser.parseString(xml);
