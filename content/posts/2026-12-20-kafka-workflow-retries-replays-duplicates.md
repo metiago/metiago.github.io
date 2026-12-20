@@ -7,7 +7,7 @@ author: Tiago
 
 Wiring a Kafka producer to a consumer takes five minutes. Making that workflow survive network blips, database timeouts, duplicate deliveries, and topic replays is where things actually break.
 
-While revisiting an older microservice experiment ([`spring-kafka-resilient-outbox`](https://github.com/metiago/spring-kafka-resilient-outbox): `shop-api` and `shop-validator`), I wanted to see all the ways a standard happy-path Kafka setup silently corrupts data when failures happen—and what it takes to harden it on **Java 25** and **Spring Boot 4**.
+While revisiting an older microservice experiment ([`spring-kafka-resilient-outbox`](https://github.com/metiago/spring-kafka-resilient-outbox): `shop-api` and `shop-validator`), I wanted to see all the ways a standard happy-path Kafka setup silently corrupts data when failures happen and what it takes to harden it on **Java 25** and **Spring Boot 4**.
 
 Instead of jumping straight to the final code, these notes walk through the exact failure modes I hit (both in the original prototype and while writing integration tests) and how each piece had to change.
 
@@ -344,11 +344,11 @@ private boolean reserveAllItems(ShopDTO shop) {
 Even after fixing the business logic, integration tests with embedded Kafka and Testcontainers surfaced three framework traps:
 
 1. **Poison-Pill Loops:** Without `ErrorHandlingDeserializer`, malformed JSON crashes the listener container before reaching application code and loops forever. Wrapping `JacksonJsonDeserializer` inside `ErrorHandlingDeserializer` lets Spring Kafka catch deserialization failures and route them directly to the DLT instead of blocking the partition.
-2. **Non-Deterministic Regex Routing:** `DelegatingByTopicSerializer` stores patterns in an unordered map. Configuring both `.*-dlt` and `.*` causes `SHOP_TOPIC-dlt` to match both—meaning Spring Kafka can randomly pick the wrong serializer across restarts. The catch-all belongs in `spring.kafka.value.serialization.bytopic.default`, not a `.*` regex.
-3. **Different Producer Defaults Across Services:** `shop-api` relays pre-serialized JSON `String` payloads from the outbox table, so its producer defaults to `StringSerializer`—yet `@RetryableTopic` republishes failed `ShopDTO` records to `*-retry-*` and `*-dlt` topics, which would throw a `ClassCastException` without topic-based routing to `JacksonJsonSerializer`. Meanwhile, `shop-validator` only produces `ShopDTO` objects and can use `JacksonJsonSerializer` directly.
+2. **Non-Deterministic Regex Routing:** `DelegatingByTopicSerializer` stores patterns in an unordered map. Configuring both `.*-dlt` and `.*` causes `SHOP_TOPIC-dlt` to match both meaning Spring Kafka can randomly pick the wrong serializer across restarts. The catch-all belongs in `spring.kafka.value.serialization.bytopic.default`, not a `.*` regex.
+3. **Different Producer Defaults Across Services:** `shop-api` relays pre-serialized JSON `String` payloads from the outbox table, so its producer defaults to `StringSerializer` yet `@RetryableTopic` republishes failed `ShopDTO` records to `*-retry-*` and `*-dlt` topics, which would throw a `ClassCastException` without topic-based routing to `JacksonJsonSerializer`. Meanwhile, `shop-validator` only produces `ShopDTO` objects and can use `JacksonJsonSerializer` directly.
 
 ### How It Was Fixed
-Both services rely on Spring Boot's auto-configured `KafkaTemplate`—no custom `KafkaConfig` bean required—and share the same `ErrorHandlingDeserializer` consumer setup.
+Both services rely on Spring Boot's auto-configured `KafkaTemplate` no custom `KafkaConfig` bean required and share the same `ErrorHandlingDeserializer` consumer setup.
 
 In `shop-api`, `DelegatingByTopicSerializer` keeps `StringSerializer` as the default for raw outbox JSON while routing `.*-retry-.*` and `.*-dlt` to `JacksonJsonSerializer`:
 
@@ -417,7 +417,7 @@ public void handleDlt(
 }
 ```
 
-With this setup, valid `ShopDTO` records that exhaust business retries arrive at `@DltHandler` as typed objects, while malformed JSON poison pills are routed to `*-dlt` and intercepted by Spring Kafka's `ErrorHandlingDeserializer` (`checkDeser()`)—logging the deserialization failure and dropping the record without looping or crashing the DLT listener. (If you need raw malformed bytes delivered verbatim into `@DltHandler`, pair a `DelegatingByTypeSerializer` on the producer with `ByteArrayDeserializer` on `.*-dlt` and accept `byte[]` in the handler.)
+With this setup, valid `ShopDTO` records that exhaust business retries arrive at `@DltHandler` as typed objects, while malformed JSON poison pills are routed to `*-dlt` and intercepted by Spring Kafka's `ErrorHandlingDeserializer` (`checkDeser()`) logging the deserialization failure and dropping the record without looping or crashing the DLT listener. (If you need raw malformed bytes delivered verbatim into `@DltHandler`, pair a `DelegatingByTypeSerializer` on the producer with `ByteArrayDeserializer` on `.*-dlt` and accept `byte[]` in the handler.)
 
 ## Testing End-to-End
 
@@ -442,9 +442,9 @@ Query `GET http://localhost:8080/shop` to confirm the order transitions from `PE
 
 ## Trade-offs & When Simpler Tools Win
 
-Building this out is a great exercise in distributed systems mechanics, but it is worth being honest about what it solves—and when it is overkill:
+Building this out is a great exercise in distributed systems mechanics, but it is worth being honest about what it solves and when it is overkill:
 
 * **Application & UX edge cases still exist:** Because inventory validation is asynchronous, a user can receive an initial `200 OK (PENDING)` and see the order flip to `ERROR` seconds later if stock runs out. Likewise, `processed_events` deduplicates internal Kafka deliveries, not double-clicks at the HTTP edge (which require an `Idempotency-Key` header), and messages landing in a DLT still need an operational workflow so orders don't sit in `PENDING` indefinitely.
-* **You don't need Kafka just to get replays:** Once you maintain an append-only `outbox` table in PostgreSQL, you can replay events on **RabbitMQ** just as easily by resetting `published = false`. For many transactional workloads in finance or healthcare—where throughput isn't in the millions of events per minute—RabbitMQ (with Quorum Queues and native DLX/TTL retries) avoids partition head-of-line blocking, rebalance overhead, and extra retry-topic proliferation. Kafka pays off when you actually need high-throughput streaming or multiple independent consumers replaying the same log at their own pace.
+* **You don't need Kafka just to get replays:** Once you maintain an append-only `outbox` table in PostgreSQL, you can replay events on **RabbitMQ** just as easily by resetting `published = false`. For many transactional workloads in finance or healthcare where throughput isn't in the millions of events per minute RabbitMQ (with Quorum Queues and native DLX/TTL retries) avoids partition head-of-line blocking, rebalance overhead, and extra retry-topic proliferation. Kafka pays off when you actually need high-throughput streaming or multiple independent consumers replaying the same log at their own pace.
 
-Ultimately, the core reliability primitives here—an append-only Transactional Outbox, atomic idempotent consumers, and compensating rollbacks—are broker-agnostic. In a follow-up note, we will explore extending these same patterns to payment engines with edge `Idempotency-Key` headers and double-entry ledgers.
+Ultimately, the core reliability primitives here an append-only Transactional Outbox, atomic idempotent consumers, and compensating rollbacks are broker-agnostic. In a follow-up note, we will explore extending these same patterns to payment engines with edge `Idempotency-Key` headers and double-entry ledgers.
