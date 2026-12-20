@@ -1,5 +1,5 @@
 ---
-title: "Lab Notes: Why Basic Kafka Workflows Break Under Retries, Replays, and Duplicate Events"
+title: "Why Basic Kafka Workflows Break Under Retries, Replays, and Duplicate Events"
 date: 2026-12-20
 tags: ["engineering", "java", "kafka", "spring-boot", "distributed-systems"]
 author: Tiago
