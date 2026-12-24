@@ -226,29 +226,14 @@ java TransactionLab.java SCOPED VIRTUAL
 jcmd <PID> GC.class_histogram | grep -E "TxContext|ThreadLocalMap|\[B"
 ```
 
-Here is the trimmed `jcmd` output annotated to highlight what stayed in memory (in JVM notation, `$` denotes an inner class, and `[B` represents `byte[]` arrays):
+Here is what actually survived in the JVM heap after Garbage Collection across all three runs:
 
-```text
-# Scenario 1: Fixed Thread Pool (LEAK) -> 200 transactions stuck in memory!
-# Rank | Instances |    Bytes  | Class Name
-    3:      2410   20,984,320  [B                                     # <-- ~20.5 MB retained by the 200 heavyPayload arrays
-   80:       203        4,872  java.lang.ThreadLocal$ThreadLocalMap   # <-- 200 worker thread maps + 3 JVM maps
-   81:       200        4,800  TransactionLab$TxContext               # <-- 200 leaked record headers (24 B shallow size each)
+| Execution Mode | Surviving `TxContext` | Total `byte[]` (`[B`) Heap | Surviving `ThreadLocalMap` | Practical Takeaway for Spring Apps |
+| :--- | :---: | :---: | :---: | :--- |
+| **1. `LEAK` (Fixed Pool - 200 threads)** | **200** | **~20.55 MB** (`21,553,504 B`) | **204** | **Memory Leak:** Every Tomcat worker thread keeps its last transaction alive forever (~20 MB leaked). |
+| **2. `CLEAN` (Virtual Threads)** | **0** | **~1.00 MB** (`1,052,472 B`) | **4** *(JVM baseline)* | **Safe, with Boilerplate:** `try/finally` + `.remove()` frees all memory, but relies on strict developer discipline. |
+| **3. `SCOPED` (Virtual Threads)** | **0** | **~1.00 MB** (`1,054,008 B`) | **5** *(JVM baseline)* | **Clean by Design:** `ScopedValue` unbinds automatically when the method exits—zero leaks, zero `.remove()` calls. |
 
-# Scenario 3: Virtual Threads (SCOPED) -> 0 transactions stuck in memory!
-  384:         5          120  java.lang.ThreadLocal$ThreadLocalMap   # <-- Only 5 baseline JVM maps (0 from our app)
-# (Notice: TransactionLab$TxContext does not even appear — 0 instances alive!)
-```
-
-> **Note on Shallow vs. Retained Heap:** `GC.class_histogram` reports *shallow size* per class. Each `TxContext` record header takes only `24 bytes` (`200 × 24 B = 4,800 B`), while its `100 KB` `byte[]` payload lives inside `[B`, accounting for the **~20.5 MB** of retained heap.
-
-### Summary of Memory Behavior
-
-| Scenario | Surviving `TxContext` Objects | Memory Leaked After GC | Thread Maps Created | Takeaway |
-| :--- | :--- | :--- | :--- | :--- |
-| **`ThreadLocal` (no `.remove()`)** on Fixed Pool (`200` threads) | **200** (1 per thread) | **~20.5 MB** | 200 maps | **Memory Leak:** Pooled threads stay alive and hold onto their last transaction forever. |
-| **`ThreadLocal` (`try/finally`)** on Virtual Threads (`10k` tasks) | **0** | **0 MB** | 10,000 maps | **Safe, but noisy:** No leak, but every virtual thread allocates its own internal map. |
-| **`ScopedValue`** on Virtual Threads (`10k` tasks) | **0** | **0 MB** | **0 maps** | **Clean & Lightweight:** Automatically unbound when the method exits, with zero cleanup code. |
 
 ### Does This Still Happen in Production Today?
 
