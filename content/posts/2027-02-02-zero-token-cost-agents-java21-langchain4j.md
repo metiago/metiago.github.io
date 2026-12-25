@@ -40,7 +40,8 @@ services:
       -m /models/Qwen2.5-3B-Instruct-Q4_K_M.gguf
       --host 0.0.0.0
       --port 8000
-      -t 4
+      -t 4]
+      --jinja
 ```
 
 Thanks to LangChain4j's unified `OpenAiChatModel` abstraction, swapping the underlying GGUF model requires only updating `.modelName("Qwen2.5-3B-Instruct")` in Java.
@@ -333,14 +334,3 @@ Because an LLM can be tricked via prompt injection inside untrusted documents or
 * **Never expose arbitrary shell execution:** Avoid wrapping `ProcessBuilder("bash", "-c", userCmd)` in a `@Tool`. Expose narrow, read-only methods with explicit parameters (like `checkLocalPortHealth(int port)`).
 * **Constrain inputs and outputs:** Cap log tail counts (`Math.min(lineCount, 50)`) and restrict file reads to hardcoded paths so a tool call cannot dump huge files that overflow your local model's context window.
 * **Guard against infinite tool loops:** Setting `.maxSequentialToolsInvocations(5)` on `AiServices.builder(...)` ensures the agent terminates cleanly instead of looping on CPU.
-
-## Series Recap: The Complete Zero-Token-Cost Java AI Stack
-
-Over these six articles, we built a self-contained, production-minded AI architecture using standard Java and PostgreSQL without spending a single cent on cloud LLM APIs:
-
-1. **Local Inference:** Running quantized GGUF models on CPU with `llama.cpp`, Docker, and Java Virtual Threads.
-2. **Private RAG:** In-JVM ONNX embeddings (`AllMiniLmL6V2`) paired with `pgvector`.
-3. **Real-Time UX:** Sub-second perceived latency via Server-Sent Events (SSE) and `StreamingChatModel`.
-4. **Persistent Memory:** Multi-session chat history stored as `JSONB` in PostgreSQL via `ChatMemoryStore`.
-5. **Idempotent Ingestion:** Non-blocking `POST /ingest` with SHA-256 content deduplication.
-6. **Autonomous Agents:** Real-time JVM and infrastructure diagnostics via LangChain4j `@Tool` methods.
